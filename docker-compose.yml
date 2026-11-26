@@ -6,7 +6,7 @@ services:
       POSTGRES_PASSWORD: securepassword123
       POSTGRES_DB: pulseflow_db
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -54,7 +54,7 @@ services:
     environment:
       PORT: 4000
       JWT_SECRET: supersecretjwt
-      AI_ENGINE_URL: http://ai-engine:8000
+      AI_ENGINE_URL: http://ai-engine:8005
       PAYMENT_SERVICE_URL: http://payment-service:4001
     depends_on:
       - redis
@@ -62,9 +62,10 @@ services:
   ai-engine:
     build: ./ai-engine
     ports:
-      - "8000:8000"
+      - "8005:8005"
     environment:
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-sk-dummy}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
       QDRANT_HOST: qdrant
       QDRANT_PORT: 6333
 

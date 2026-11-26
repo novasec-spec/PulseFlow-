@@ -23,6 +23,10 @@ const PAYMENT_SERVICE_URL = process.env.PAYMENT_SERVICE_URL || 'http://localhost
 app.use('/api/ai', createProxyMiddleware({ target: AI_ENGINE_URL, changeOrigin: true, pathRewrite: { '^/api/ai': '' } }));
 app.use('/api/payments', createProxyMiddleware({ target: PAYMENT_SERVICE_URL, changeOrigin: true, pathRewrite: { '^/api/payments': '' } }));
 
-app.listen(PORT, () => {
-  console.log(`PulseFlow API Gateway running on port ${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`PulseFlow API Gateway running on port ${PORT}`);
+  });
+}
+
+export default app;

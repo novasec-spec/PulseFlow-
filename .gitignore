@@ -1,2 +1,28 @@
+# Secrets
 .env
+.env.*
+!.env.example
 .example.env
+
+# Node / TypeScript
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+
+# Next.js
+.next/
+out/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Go
+/telemetry-ingestion/bin/
+
+# OS / editors
+.DS_Store
+*.log
